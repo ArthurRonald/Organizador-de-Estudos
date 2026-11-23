@@ -1,3 +1,95 @@
-body{
-    background-color:rgb(185, 185, 240)
+:root {
+  --fundo: #b9b7ee;
+  --texto: #1f1f2e;
+  --destaque: #1a16c9;
 }
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Links */
+a {
+  color: var(--destaque);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+.link-icone {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.link-icone img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Layout geral */
+header, main, footer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+}
+
+/* Cabeçalho */
+.cabecalho {
+  text-align: center;
+}
+
+.cabecalho h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+/* Seções da página inicial */
+main section {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+main section p {
+  margin: 0.5rem 0;
+}
+
+main section a {
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
+main section h2 {
+  font-size: 1.2rem;
+}
+footer h3 {
+  font-size: 1rem;
+}
+
+/* Rodapé */
+.lista-rodape {
+  list-style: none;
+  padding: 0;
+}
+
