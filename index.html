@@ -9,114 +9,89 @@
 </head>
 <body>
 
-    <!-- 
-    Observações para o futuro:
-
-    1. Com o incremento a posteriori do CSS, talvez seja recomendado pegar esses 'style' e colocar separado do HTML. Estilizar
-    apenas no CSS, para não ter problemas futuros.
-    
-    -->
-
-    <header>
-        <h1 style = "display: flex; align-items: center; gap: 12px;">Bem-vindo(a) ao <img src ="img/studyhub-logo-completo.svg" alt = "StudyHub" height ="40"></h1> 
+    <header class="cabecalho">
+        <h1>Bem-vindo(a) ao <img src ="img/studyhub-logo-completo.svg" alt = "StudyHub" height ="40"></h1> 
         <p>
             Organize suas disciplinas, acompanhe suas tarefas e mantenha seus estudos em dia.
         </p>
         <nav aria-label="Navegação Principal">
             <ul>
-                <li><a href="#disciplinas" style ="text-decoration: none; color: #0400ff">Disciplinas</a></li>
-                <li><a href="#tarefas" style ="text-decoration: none; color: #0400ff">Tarefas</a></li>
-                <li><a href="#calendario" style ="text-decoration: none; color: #0400ff">Calendário</a></li>
-                <li><a href="#progresso" style ="text-decoration: none; color: #0400ff">Progresso</a></li>
-                <li><a href="#institucional" style ="text-decoration: none; color: #0400ff">Institucional</a></li>
-                <li><a href="#contato" style ="text-decoration: none; color: #0400ff">Contato</a></li>
+                <li><a href="#disciplinas" >Disciplinas</a></li>
+                <li><a href="#tarefas" >Tarefas</a></li>
+                <li><a href="#calendario" >Calendário</a></li>
+                <li><a href="#progresso" >Progresso</a></li>
+                <li><a href="#institucional" >Institucional</a></li>
+                <li><a href="#contato" >Contato</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
 
-        <hr>
-
         <section id="tarefas">
-            <h3>Próximas tarefas</h3>
+            <h2>Próximas tarefas</h2>
             <p>
                 Fique por dentro das suas próximas tarefas e prazos importantes.
-                <br>
-                <br>
-                <a href="paginas/tarefas.html" style ="text-decoration: none; color: #0400ff">Ver tarefas pendentes e concluídas</a>
+                <a href="paginas/tarefas.html" >Ver tarefas pendentes e concluídas</a>
             </p>
         </section>
-
-        <hr>
 
         <section id="disciplinas">
-            <h3>Minhas disciplinas</h3>
+            <h2>Minhas disciplinas</h2>
             <p>
                 Acesse suas disciplinas e materiais de estudo de forma rápida e prática.
-                <br>
-                <br>
-                <a href="paginas/disciplinas.html" style ="text-decoration: none; color: #0400ff">Ver disciplinas adicionadas</a>
+                <a href="paginas/disciplinas.html" >Ver disciplinas adicionadas</a>
             </p>
         </section>
-
-        <hr>
 
         <section id="progresso">
-            <h3>Meu progresso</h3>
+            <h2>Meu progresso</h2>
             <p>
                 Acompanhe seu progresso acadêmico e visualize suas conquistas.
-                <br>
-                <br>
-                <a href="paginas/progresso.html" style ="text-decoration: none; color: #0400ff">Ver meu progresso</a>
+                <a href="paginas/progresso.html" >Ver meu progresso</a>
             </p>
         </section>
 
-        <hr>
-
         <section id="calendario">
-            <h3>Calendário e meus compromissos</h3>
+            <h2>Calendário e meus compromissos</h2>
             <p>
                 Visualize e gerencie seus compromissos e eventos importantes.
-                <br>
-                <br>
-                <a href="paginas/calendario.html" style ="text-decoration: none; color: #0400ff">Ver calendário</a>
+
+                <a href="paginas/calendario.html" >Ver calendário</a>
             </p>
         </section>
     </main>
 
-    <hr>
-    
-    <footer>
-        <section id="institucional">
-        <h4>Institucional</h4>
+  <footer>
+    <section id="institucional">
+        <h3>Institucional</h3>
+        <ul class="lista-rodape">
             <li>
-                <a href="paginas/sobre.html" style ="display: inline-flex; align-items: center; gap: 4px; text-decoration: none; color: #0400ff">
-                    <img src = "img/studyhub-icone-sobre-nos.svg" alt = "" style = "width: 20px; height: 20px"/>
+                <a href="paginas/sobre.html" class="link-icone">
+                    <img src="img/studyhub-icone-sobre-nos.svg" alt="">
                     Sobre
                 </a>
             </li>
             <li>
-                <a href="paginas/termos.html" style ="display: inline-flex; align-items: center; gap: 4px; text-decoration: none; color: #0400ff">
-                    <img src = "img/studyhub-icone-termos.svg" alt = "" style = "width: 20px; height: 20px"/>
+                <a href="paginas/termos.html" class="link-icone">
+                    <img src="img/studyhub-icone-termos.svg" alt="">
                     Termos de uso
                 </a>
             </li>
-        </section>
+        </ul>
+    </section>
 
-            <hr>
-        <section id="contato">
-            <h4>Contato</h4>
-            <nav aria-label="Contato">
-                <a href="paginas/contato.html" style="display: inline-flex; align-items: center; gap: 4px; text-decoration: none; color: #0400ff;">
-                    <img src = "img/studyhub-icone-contato.svg" alt= "" style="width: 20px; height: 20px"/>
-                    Fale conosco
-                </a>
-            </nav>
-        </section>
-        <hr>
-        
-        <p><small>&copy; 2026 StudyHub. Todos os direitos reservados.</small></p>
+    <section id="contato">
+        <h3>Contato</h3>
+        <p>
+            <a href="paginas/contato.html" class="link-icone">
+                <img src="img/studyhub-icone-contato.svg" alt="">
+                Fale conosco
+            </a>
+        </p>
+    </section>
+
+    <p><small>&copy; 2026 StudyHub. Todos os direitos reservados.</small></p>
     </footer>
     
 </body>
