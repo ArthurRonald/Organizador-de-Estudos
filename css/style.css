@@ -1,95 +1,462 @@
+/* =========================================================
+   StudyHub - Estilos globais
+   ========================================================= */
+
 :root {
+  /* Cores originais do projeto */
   --fundo: #b9b7ee;
   --texto: #1f1f2e;
   --destaque: #1a16c9;
+
+  /* Complementos (derivados da identidade original) */
+  --destaque-escuro: #13109a;
+  --texto-suave: #3b3b52;
+  --superficie: rgba(255, 255, 255, 0.6);
+  --superficie-forte: rgba(255, 255, 255, 0.92);
+  --borda: rgba(31, 31, 46, 0.12);
+  --borda-campo: rgba(31, 31, 46, 0.28);
+  --foco: rgba(26, 22, 201, 0.25);
+
+  /* Medidas */
+  --raio: 12px;
+  --raio-pequeno: 8px;
+  --sombra: 0 1px 3px rgba(31, 31, 46, 0.08);
+  --largura: 56rem;
+  --transicao: 160ms ease;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
+  padding-bottom: 2rem;
   background: var(--fundo);
   color: var(--texto);
   font-family: system-ui, "Segoe UI", Arial, sans-serif;
   line-height: 1.6;
 }
 
-/* Links */
+/* =========================================================
+   Tipografia
+   ========================================================= */
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+/* =========================================================
+   Links e foco
+   ========================================================= */
 a {
   color: var(--destaque);
   text-decoration: none;
+  transition: color var(--transicao), background-color var(--transicao),
+    border-color var(--transicao);
 }
+
 a:hover {
   text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 .link-icone {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
 }
+
 .link-icone img {
   width: 20px;
   height: 20px;
 }
 
-/* Layout geral */
-header, main, footer {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 1rem 1.5rem;
+/* =========================================================
+   Layout geral
+   ========================================================= */
+header,
+main,
+footer {
+  width: min(100% - 2rem, var(--largura));
+  margin-inline: auto;
+  padding: 1rem 0;
 }
 
-/* Cabeçalho */
+/* =========================================================
+   Cabeçalho da página inicial
+   ========================================================= */
 .cabecalho {
   text-align: center;
+  padding-top: 2.5rem;
 }
 
 .cabecalho h1 {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 12px;
+}
+
+.cabecalho > p {
+  max-width: 60ch;
+  margin: 0 auto 1.25rem;
+  color: var(--texto-suave);
 }
 
 nav ul {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem;
+  gap: 0.5rem;
   list-style: none;
+  margin: 0;
   padding: 0;
 }
 
-/* Seções da página inicial */
-main section {
-  background: rgba(255, 255, 255, 0.6);
-  border-radius: 12px;
-  padding: 1rem 1.5rem;
-  margin-bottom: 1rem;
+/* =========================================================
+   Cabeçalho das páginas internas
+   Título à esquerda e botão "Voltar ao início" à direita,
+   na mesma linha. Demais itens ocupam a linha de baixo.
+   ========================================================= */
+header:not(.cabecalho) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 1rem;
+  padding-top: 2rem;
 }
 
-main section p {
-  margin: 0.5rem 0;
+header:not(.cabecalho) > * {
+  grid-column: 1 / -1;
 }
 
-main section a {
-  display: inline-block;
+header:not(.cabecalho) > h1 {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
+
+header:not(.cabecalho) > p {
+  color: var(--texto-suave);
+}
+
+header:not(.cabecalho) > h1 + p {
   margin-top: 0.5rem;
 }
 
-main section h2 {
-  font-size: 1.2rem;
-}
-footer h3 {
-  font-size: 1rem;
+/* Parágrafo que contém o botão voltar */
+header:not(.cabecalho) > p:has(> a[href="../index.html"]) {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  margin: 0;
 }
 
-/* Rodapé */
+/* Botão "Voltar ao início" */
+header a[href="../index.html"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--borda-campo);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--destaque);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+header a[href="../index.html"]:hover {
+  background: var(--destaque);
+  border-color: var(--destaque);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Quando há espaço apenas para uma coluna, o botão vai acima do título */
+@media (max-width: 540px) {
+  header:not(.cabecalho) {
+    grid-template-columns: 1fr;
+    row-gap: 0.75rem;
+  }
+
+  header:not(.cabecalho) > h1 {
+    grid-row: 2;
+  }
+
+  header:not(.cabecalho) > p:has(> a[href="../index.html"]) {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+}
+
+/* =========================================================
+   Superfícies (cards e painéis)
+   ========================================================= */
+main section,
+footer section,
+header:not(.cabecalho) + main,
+nav[aria-label="Contatos"] {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+/* Conteúdo das páginas internas */
+header:not(.cabecalho) + main {
+  padding: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+header:not(.cabecalho) + main > :last-child {
+  margin-bottom: 0;
+}
+
+main h2 {
+  margin-top: 1.5rem;
+}
+
+main > h2:first-child {
+  margin-top: 0;
+}
+
+main p {
+  max-width: 70ch;
+}
+
+/* =========================================================
+   Página inicial: cards em duas colunas
+   ========================================================= */
+header.cabecalho + main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+main section,
+footer section {
+  padding: 1.25rem 1.5rem;
+  scroll-margin-top: 1rem;
+}
+
+main section {
+  display: flex;
+  flex-direction: column;
+}
+
+main section h2,
+footer h3 {
+  margin-top: 0;
+}
+
+main section p {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+/* Link de cada card como botão de contorno, alinhado na base */
+main section a {
+  margin-top: auto;
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--destaque);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+main section a:hover {
+  background: var(--destaque);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* =========================================================
+   Rodapé: Institucional e Contato lado a lado
+   ========================================================= */
+footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+footer > p {
+  grid-column: 1 / -1;
+  margin: 0.5rem 0 0;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+footer section p {
+  margin: 0;
+}
+
 .lista-rodape {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
   list-style: none;
+  margin: 0;
   padding: 0;
 }
 
+/* =========================================================
+   Página de contato
+   ========================================================= */
+nav[aria-label="Contatos"] {
+  margin-top: 1rem;
+  padding: 1.25rem 1.5rem;
+}
+
+nav[aria-label="Contatos"] ul {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.75rem;
+}
+
+/* =========================================================
+   Termos de uso (lista numerada)
+   ========================================================= */
+main ol {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+main ol li {
+  margin-bottom: 1.25rem;
+  padding-left: 0.25rem;
+}
+
+main ol li:last-child {
+  margin-bottom: 0;
+}
+
+main ol li::marker {
+  color: var(--destaque);
+  font-weight: 700;
+}
+
+main ol li > b:first-child {
+  color: var(--destaque);
+}
+
+/* =========================================================
+   Formulários
+   ========================================================= */
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+:where(input[type="text"], input[type="email"], input[type="password"],
+  input[type="date"], input[type="number"], input[type="search"],
+  select, textarea) {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--raio-pequeno);
+  background: var(--superficie-forte);
+  color: var(--texto);
+  font: inherit;
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+:where(input, select, textarea)::placeholder {
+  color: #6b6b80;
+}
+
+:where(input, select, textarea):focus {
+  outline: none;
+  border-color: var(--destaque);
+  box-shadow: 0 0 0 3px var(--foco);
+}
+
+button,
+input[type="submit"] {
+  padding: 0.65rem 1.25rem;
+  border: 0;
+  border-radius: var(--raio-pequeno);
+  background: var(--destaque);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transicao), transform var(--transicao);
+}
+
+button:hover,
+input[type="submit"]:hover {
+  background: var(--destaque-escuro);
+}
+
+button:active,
+input[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+button:disabled,
+input[type="submit"]:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   Responsividade
+   ========================================================= */
+@media (max-width: 640px) {
+  header.cabecalho + main,
+  footer {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
