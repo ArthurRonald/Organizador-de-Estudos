@@ -1,39 +1,49 @@
 /* =========================================================
-   StudyHub — Design Tokens (Mini Style Guide do Protótipo)
+   StudyHub — Design Tokens (Alinhado ao Style Guide do Figma · WCAG AA+)
    ========================================================= */
 
 :root {
   /* Cores de marca */
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-primary-soft: #eff6ff;
-  --color-primary-border: #bfdbfe;
-  --color-navy: #0b132b;
-  --color-navy-elevated: #14213d;
+  --color-primary: #2b44ff;
+  --color-primary-hover: #1d32d9;
+  --color-primary-soft: #eef1ff;
+  --color-primary-border: #c7d2fe;
+  --color-navy: #0f172a;
+  --color-navy-elevated: #172554;
 
-  /* Superfícies e texto */
-  --color-bg: #f4f6fb;
+  /* Superfícies e texto (WCAG 2.1 AA/AAA) */
+  --color-bg: #f6f7fb;
   --color-surface: #ffffff;
-  --color-surface-muted: #f8fafc;
+  --color-surface-muted: #f1f4f9;
   --color-text: #0f172a;
   --color-text-secondary: #475569;
-  --color-text-muted: #64748b;
+  --color-text-muted: #526077;
+  --color-text-subtle: #5b6980;
+  --color-text-on-hero-muted: #cbd5e1;
   --color-border: #e2e8f0;
   --color-border-strong: #cbd5e1;
 
-  /* Estados semânticos */
-  --color-success: #16a34a;
-  --color-success-soft: #dcfce7;
-  --color-success-text: #166534;
+  /* Estados semânticos (WCAG 2.1 AA) */
+  --color-success: #0d9488;
+  --color-success-soft: #ccfbf1;
+  --color-success-text: #0f766e;
   --color-warning: #d97706;
   --color-warning-soft: #fef3c7;
-  --color-warning-text: #92400e;
+  --color-warning-text: #9a3e0a;
   --color-danger: #dc2626;
   --color-danger-hover: #b91c1c;
   --color-danger-soft: #fee2e2;
-  --color-danger-text: #991b1b;
+  --color-danger-text: #b91c1c;
+
+  /* Tags de disciplinas (WCAG 2.1 AA) */
+  --color-tag-indigo: #2b44ff;
+  --color-tag-teal: #0f766e;
+  --color-tag-amber: #9a3e0a;
+  --color-tag-violet: #7c3aed;
+  --color-tag-rose: #be123c;
 
   /* Tipografia */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   /* Raios e sombras */
@@ -41,12 +51,12 @@
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.18);
-  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  --shadow-lg: 0 16px 40px -4px rgba(15, 23, 42, 0.18);
+  --focus-ring: 0 0 0 3px rgba(43, 68, 255, 0.22);
 
   /* Dimensões de layout */
-  --sidebar-width: 248px;
+  --sidebar-width: 256px;
   --transition: 160ms ease;
 }

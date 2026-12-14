@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useStudyHub } from '../context/StudyHubContext';
+import { DEMO_USER } from '../repositories/seedData';
 
 const PREVIEW_DELIVERIES = [
   {
@@ -30,11 +31,30 @@ export default function AuthPage({ initialMode = 'login' }) {
 
   const [mode, setMode] = useState(initialMode);
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('lucas.nobrega@aluno.uepb.edu.br');
-  const [password, setPassword] = useState('studyhub123');
+  const [email, setEmail] = useState(
+    initialMode === 'login' ? DEMO_USER.email : ''
+  );
+  const [password, setPassword] = useState(
+    initialMode === 'login' ? DEMO_USER.password : ''
+  );
   const [fieldErrors, setFieldErrors] = useState({});
   const [formError, setFormError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
+
+  useEffect(() => {
+    setMode(initialMode);
+    setFieldErrors({});
+    setFormError('');
+    setSuccessMessage('');
+    if (initialMode === 'register') {
+      setName('');
+      setEmail('');
+      setPassword('');
+    } else {
+      setEmail(DEMO_USER.email);
+      setPassword(DEMO_USER.password);
+    }
+  }, [initialMode]);
 
   const switchMode = (nextMode) => {
     setMode(nextMode);
@@ -46,8 +66,8 @@ export default function AuthPage({ initialMode = 'login' }) {
       setEmail('');
       setPassword('');
     } else {
-      setEmail('lucas.nobrega@aluno.uepb.edu.br');
-      setPassword('studyhub123');
+      setEmail(DEMO_USER.email);
+      setPassword(DEMO_USER.password);
     }
   };
 
@@ -242,7 +262,7 @@ export default function AuthPage({ initialMode = 'login' }) {
                 className={`form-control ${
                   fieldErrors.email ? 'input-error' : ''
                 }`}
-                placeholder="lucas.nobrega@aluno.uepb.edu.br"
+                placeholder={DEMO_USER.email}
                 value={email}
                 onChange={(e) => {
                   setEmail(e.target.value);

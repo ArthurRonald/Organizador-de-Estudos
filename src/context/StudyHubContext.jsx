@@ -7,6 +7,9 @@ import React, {
   useState,
 } from 'react';
 import {
+  STORAGE_KEYS,
+} from '../repositories/storageRepo';
+import {
   deleteUserAccount,
   getActiveSession,
   loginUser,
@@ -63,6 +66,26 @@ export function StudyHubProvider({ children }) {
   useEffect(() => {
     refreshData(currentUser?.id);
   }, [currentUser?.id, refreshData]);
+
+  // Sincronização entre abas abertas (concorrência no localStorage — Seção 3.4 UML)
+  useEffect(() => {
+    const watchedKeys = new Set([
+      STORAGE_KEYS.SESSION,
+      STORAGE_KEYS.USERS,
+      STORAGE_KEYS.DISCIPLINES,
+      STORAGE_KEYS.TASKS,
+    ]);
+
+    const handleStorageChange = (event) => {
+      if (event.key !== null && !watchedKeys.has(event.key)) return;
+      const activeUser = getActiveSession();
+      setCurrentUser(activeUser);
+      refreshData(activeUser?.id);
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, [refreshData]);
 
   const login = useCallback((credentials) => {
     const result = loginUser(credentials);

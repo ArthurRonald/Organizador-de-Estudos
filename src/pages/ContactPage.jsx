@@ -2,11 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertCircle, GitBranch, Mail, Phone } from 'lucide-react';
 import { useStudyHub } from '../context/StudyHubContext';
-import {
-  STORAGE_KEYS,
-  readStorage,
-  writeStorage,
-} from '../repositories/storageRepo';
+import { sendContactMessage } from '../services/contactService';
 
 export default function ContactPage() {
   const { currentUser, showToast } = useStudyHub();
@@ -21,35 +17,11 @@ export default function ContactPage() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    const errors = {};
+    const result = sendContactMessage({ name, email, subject, message });
 
-    if (!name.trim()) errors.name = 'Informe seu nome.';
-    if (!email.trim() || !email.includes('@')) {
-      errors.email = 'Informe um e-mail válido.';
-    }
-    if (!subject.trim()) errors.subject = 'Informe o assunto da mensagem.';
-    if (!message.trim()) errors.message = 'Escreva sua mensagem.';
-
-    if (Object.keys(errors).length > 0) {
-      setFieldErrors(errors);
-      return;
-    }
-
-    const existing = readStorage(STORAGE_KEYS.CONTACT_MESSAGES, []);
-    const saved = writeStorage(STORAGE_KEYS.CONTACT_MESSAGES, [
-      ...existing,
-      {
-        id: `msg_${Date.now()}`,
-        name: name.trim(),
-        email: email.trim(),
-        subject: subject.trim(),
-        message: message.trim(),
-        sentAt: new Date().toISOString(),
-      },
-    ]);
-
-    if (!saved.ok) {
-      showToast(saved.message, 'error');
+    if (!result.ok) {
+      if (result.fieldErrors) setFieldErrors(result.fieldErrors);
+      if (result.formError) showToast(result.formError, 'error');
       return;
     }
 
@@ -108,7 +80,7 @@ export default function ContactPage() {
                 Telefone / WhatsApp
               </strong>
               <span style={{ display: 'block', color: 'var(--color-success)', fontWeight: 600 }}>
-                +55 (83) 98766-5543
+                +55 (83) 99999-9999
               </span>
               <span style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>
                 Segunda a sexta, das 14h às 18h

@@ -203,7 +203,7 @@ export default function DashboardPage() {
                             <span
                               className="dot"
                               style={{
-                                backgroundColor: disc?.color || '#2563eb',
+                                backgroundColor: disc?.color || '#2b44ff',
                               }}
                             />
                             <span>{disc?.name || 'Sem disciplina'}</span>

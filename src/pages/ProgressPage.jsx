@@ -85,7 +85,7 @@ export default function ProgressPage() {
               <div
                 className="donut-ring"
                 style={{
-                  background: `conic-gradient(#2563eb 0% ${completionPct}%, #f59e0b ${completionPct}% 100%)`,
+                  background: `conic-gradient(#2b44ff 0% ${completionPct}%, #f59e0b ${completionPct}% 100%)`,
                 }}
               >
                 <div className="donut-hole">
@@ -105,7 +105,7 @@ export default function ProgressPage() {
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span className="dot" style={{ background: '#2563eb' }} />
+                  <span className="dot" style={{ background: '#2b44ff' }} />
                   <span style={{ fontSize: '0.86rem' }}>
                     <strong>Concluídas</strong> ({completedCount} tarefas)
                   </span>

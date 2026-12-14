@@ -4,18 +4,17 @@
  */
 
 export const DISCIPLINE_COLORS = [
-  { id: 'blue', label: 'Azul', hex: '#2563EB' },
-  { id: 'teal', label: 'Verde-água', hex: '#0D9488' },
-  { id: 'purple', label: 'Roxo', hex: '#7C3AED' },
-  { id: 'amber', label: 'Âmbar', hex: '#D97706' },
-  { id: 'red', label: 'Vermelho', hex: '#EF4444' },
-  { id: 'green', label: 'Verde', hex: '#16A34A' },
+  { id: 'indigo', label: 'Indigo', hex: '#2B44FF' },
+  { id: 'teal', label: 'Verde-água', hex: '#0F766E' },
+  { id: 'amber', label: 'Âmbar', hex: '#9A3E0A' },
+  { id: 'violet', label: 'Violeta', hex: '#7C3AED' },
+  { id: 'rose', label: 'Rosa', hex: '#BE123C' },
 ];
 
 export const DEMO_USER = {
   id: 'usr_lucas_01',
   name: 'Lucas Nóbrega de Araújo',
-  email: 'lucas.nobrega@aluno.uepb.edu.br',
+  email: 'estudante.demo@studyhub.edu.br',
   password: 'studyhub123',
   createdAt: '2026-10-15T10:00:00.000Z',
 };
@@ -27,7 +26,7 @@ export const INITIAL_DISCIPLINES = [
     code: 'GRAD.05151',
     name: 'Interface Gráfica (TDIG)',
     description: 'HTML5, CSS3, JavaScript ES6+, React, React Router, Formik e Yup.',
-    color: '#2563EB',
+    color: '#2B44FF',
   },
   {
     id: 'disc_es2',
@@ -35,7 +34,7 @@ export const INITIAL_DISCIPLINES = [
     code: 'GRAD.05142',
     name: 'Engenharia de Software II',
     description: 'Planejamento de sprints, arquitetura C4, testes de integração e CI.',
-    color: '#0D9488',
+    color: '#0F766E',
   },
   {
     id: 'disc_bd',
@@ -43,7 +42,7 @@ export const INITIAL_DISCIPLINES = [
     code: 'GRAD.05130',
     name: 'Banco de Dados',
     description: 'Modelagem relacional, normalização, SQL avançado e PostgreSQL.',
-    color: '#D97706',
+    color: '#9A3E0A',
   },
   {
     id: 'disc_redes',
@@ -59,7 +58,7 @@ export const INITIAL_DISCIPLINES = [
     code: 'GRAD.05119',
     name: 'Estruturas de Dados',
     description: 'Árvores balanceadas, grafos, tabelas hash e análise assintótica.',
-    color: '#EF4444',
+    color: '#BE123C',
   },
 ];
 

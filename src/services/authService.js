@@ -23,6 +23,22 @@ export function ensureSeededData() {
     writeStorage(STORAGE_KEYS.USERS, [DEMO_USER]);
     writeStorage(STORAGE_KEYS.DISCIPLINES, INITIAL_DISCIPLINES);
     writeStorage(STORAGE_KEYS.TASKS, INITIAL_TASKS);
+    return;
+  }
+
+  // Migra o e-mail demo antigo caso o navegador já tenha dados locais da Versão Alfa
+  if (
+    Array.isArray(users) &&
+    users.some(
+      (u) => u.id === DEMO_USER.id && u.email.endsWith('@aluno.uepb.edu.br')
+    )
+  ) {
+    const migratedUsers = users.map((u) =>
+      u.id === DEMO_USER.id && u.email.endsWith('@aluno.uepb.edu.br')
+        ? { ...u, email: DEMO_USER.email }
+        : u
+    );
+    writeStorage(STORAGE_KEYS.USERS, migratedUsers);
   }
 }
 

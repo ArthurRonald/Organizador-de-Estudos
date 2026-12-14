@@ -2,10 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 const TEAM_MEMBERS = [
-  { initials: 'AR', name: 'Arthur Ronald', role: 'Front-end & UI', color: '#2563EB' },
-  { initials: 'JV', name: 'João Victor', role: 'Modelagem & Front-end', color: '#0D9488' },
+  { initials: 'AR', name: 'Arthur Ronald', role: 'Front-end & UI', color: '#2B44FF' },
+  { initials: 'JV', name: 'João Victor', role: 'Modelagem & Front-end', color: '#0F766E' },
   { initials: 'LN', name: 'Lucas Nóbrega', role: 'Arquitetura & Full-stack', color: '#7C3AED' },
-  { initials: 'KE', name: 'Karlos Eduardo', role: 'Front-end & QA', color: '#D97706' },
+  { initials: 'KE', name: 'Karlos Eduardo', role: 'Front-end & QA', color: '#9A3E0A' },
 ];
 
 export default function AboutPage() {

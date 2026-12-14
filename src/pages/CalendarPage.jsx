@@ -196,8 +196,8 @@ export default function CalendarPage() {
                         key={task.id}
                         className="calendar-event-pill"
                         style={{
-                          backgroundColor: `${disc?.color || '#2563eb'}1a`,
-                          color: disc?.color || '#2563eb',
+                          backgroundColor: `${disc?.color || '#2b44ff'}1a`,
+                          color: disc?.color || '#2b44ff',
                         }}
                       >
                         {task.title}
@@ -274,7 +274,7 @@ export default function CalendarPage() {
                     >
                       <span
                         className="dot"
-                        style={{ backgroundColor: disc?.color || '#2563eb' }}
+                        style={{ backgroundColor: disc?.color || '#2b44ff' }}
                       />
                       <span>{disc?.name}</span>
                     </div>
@@ -328,7 +328,7 @@ export default function CalendarPage() {
                     >
                       <span
                         className="dot"
-                        style={{ backgroundColor: disc?.color || '#2563eb' }}
+                        style={{ backgroundColor: disc?.color || '#2b44ff' }}
                       />
                       <div style={{ minWidth: 0, flex: 1 }}>
                         <strong style={{ display: 'block' }}>{task.title}</strong>

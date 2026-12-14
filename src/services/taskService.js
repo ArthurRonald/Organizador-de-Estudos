@@ -13,8 +13,14 @@ import { listDisciplinesByUser } from './disciplineService';
 
 function isValidIsoDate(dateStr) {
   if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
-  const parsed = new Date(`${dateStr}T00:00:00`);
-  return !Number.isNaN(parsed.getTime());
+  const [year, month, day] = dateStr.split('-').map(Number);
+  const parsed = new Date(year, month - 1, day);
+  return (
+    !Number.isNaN(parsed.getTime()) &&
+    parsed.getFullYear() === year &&
+    parsed.getMonth() === month - 1 &&
+    parsed.getDate() === day
+  );
 }
 
 export function listTasksByUser(userId) {
